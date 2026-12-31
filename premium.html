@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavish Loom Official | Luxury Boutique</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+--wine:#70263d;
+--gold:#c5a477;
+--ivory:#f5f0ea;
+--white:#ffffff;
+--ink:#30232a;
+}
+body{margin:0;background:white;color:var(--ink);
+font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+button{cursor:pointer;font:inherit}
+a{color:inherit;text-decoration:none}
+.announcement{
+background:var(--wine);color:white;text-align:center;
+padding:10px;font-size:12px;letter-spacing:2px
+}
+header{
+background:white;display:flex;align-items:center;
+justify-content:space-between;padding:16px 5%;
+border-bottom:1px solid #e8ded5;gap:15px;
+position:sticky;top:0;z-index:10
+}
+.brand{text-align:center;color:var(--wine)}
+.brand img{width:66px;height:66px;object-fit:contain;
+animation:float 4s ease-in-out infinite}
+.brand strong{display:block;letter-spacing:3px;
+font-family:Georgia,serif;font-size:19px}
+@keyframes float{
+50%{transform:translateY(-5px) rotateY(12deg)}
+}
+nav{display:flex;gap:18px;align-items:center;
+flex-wrap:wrap;font-size:14px}
+nav a:hover{color:var(--wine)}
+.btn{
+background:var(--wine);color:white;border:1px solid var(--wine);
+padding:13px 24px;display:inline-block;border-radius:3px;
+transition:.25s
+}
+.btn:hover{background:#50182b}
+.outline{background:white;color:var(--wine)}
+.hero{
+position:relative;min-height:480px;display:flex;
+align-items:center;overflow:hidden;background:var(--ivory)
+}
+.hero-photo{
+position:absolute;inset:0;background-size:cover;
+background-position:center 35%;transition:background-image .5s
+}
+.hero:after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,#f9f4ed 0%,
+rgba(249,244,237,.96) 28%,rgba(249,244,237,.5) 55%,
+transparent 80%)
+}
+.hero-content{position:relative;z-index:1;padding:45px 7%;
+max-width:650px}
+.eyebrow{color:var(--wine);letter-spacing:4px;
+font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(40px,6vw,82px);
+line-height:1.05;color:var(--wine);margin:20px 0}
+.hero p{font-size:17px;line-height:1.6}
+.dots{position:absolute;bottom:16px;left:7%;z-index:2}
+.dots button{border:0;border-radius:50%;width:11px;
+height:11px;margin:4px;background:#c6aeb5}
+.dots button.active{background:var(--wine)}
+section{padding:50px 5%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:clamp(30px,4vw,48px);
+color:var(--wine);margin:10px 0}
+.line{height:2px;width:65px;background:var(--gold);
+margin:14px auto}
+.categories,.products{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:20px
+}
+.category{
+border:1px solid #e7ddd4;background:var(--ivory);
+padding:25px 10px;text-align:center;color:var(--wine);
+transition:.25s
+}
+.category:hover{transform:translateY(-5px);
+border-color:var(--gold)}
+.category span{display:block;font-size:32px;margin-bottom:10px}
+.collection{background:#faf7f3}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+input,select{padding:12px;border:1px solid #d6c7bd;
+border-radius:4px;background:white;color:var(--ink);font:inherit}
+.tools input{flex:1;min-width:150px}
+.product{background:white;border:1px solid #e5dcd5;
+position:relative;overflow:hidden;transition:.25s}
+.product:hover{box-shadow:0 10px 24px #70263d18;
+transform:translateY(-3px)}
+.product img{width:100%;height:280px;object-fit:cover;
+background:#eee6df}
+.info{padding:16px}
+.info h3{font-size:21px;margin:4px 0 10px}
+.price{color:var(--wine);font-weight:bold}
+.tag{font-size:10px;letter-spacing:1.5px;color:var(--wine)}
+.heart{position:absolute;top:10px;right:10px;border:0;
+background:white;color:var(--wine);border-radius:50%;
+width:36px;height:36px;font-size:21px}
+.info .btn{width:100%;margin-top:12px}
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(390px,100%);
+background:white;z-index:30;padding:24px;overflow:auto;
+box-shadow:-8px 0 30px #0002}
+.panel[hidden]{display:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center}
+.panel button{margin:4px 0}
+.item{padding:12px 0;border-bottom:1px solid #ddd}
+footer{background:var(--wine);color:white;text-align:center;
+padding:35px 20px}
+footer h2{letter-spacing:3px}
+@media(max-width:700px){
+header{flex-wrap:wrap;justify-content:center}
+nav{justify-content:center;gap:12px}
+.hero{min-height:420px}
+.hero:after{background:linear-gradient(90deg,#f9f4edf5,
+#f9f4edb0,transparent)}
+.hero-content{max-width:85%}
+section{padding:35px 4%}
+.product img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+LAVISH LOOM OFFICIAL · LUXURY COLLECTION
+</div>
+
+<header>
+<a class="brand" href="#home">
+<img src="images/logo.png" alt="Lavish Loom Logo"
+onerror="this.style.display='none'">
+<strong>LAVISH LOOM</strong>
+<small>OFFICIAL</small>
+</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Collections</a>
+<a href="#shop">Shop All</a>
+<button class="btn outline" onclick="showPanel('wish')">
+♡ Wishlist</button>
+<button class="btn" onclick="showPanel('cart')">
+Cart (<span id="count">0</span>)</button>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-photo" id="heroPhoto"></div>
+
+<div class="hero-content">
+<div class="eyebrow">THE LUXURY EDIT</div>
+<h1 id="heroTitle">Elegance in Every Thread</h1>
+<p id="heroText">Discover our exclusive fashion collection.</p>
+<a href="#shop" class="btn">Explore Collection</a>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+
+<section id="categories">
+<div class="heading">
+<div class="eyebrow">EXPLORE OUR WORLD</div>
+<h2>Shop by Category</h2>
+<div class="line"></div>
+</div>
+
+<div class="categories">
+<button class="category" onclick="filterCat('Women')">
+<span>♕</span>Women</button>
+<button class="category" onclick="filterCat('Men')">
+<span>♔</span>Men</button>
+<button class="category" onclick="filterCat('Shawls')">
+<span>✧</span>Shawls</button>
+<button class="category" onclick="filterCat('Pants')">
+<span>◇</span>Pants</button>
+<button class="category" onclick="filterCat('Home')">
+<span>⌂</span>Home Collection</button>
+</div>
+</section>
+
+<section class="collection" id="shop">
+<div class="heading">
+<div class="eyebrow">CURATED FOR YOU</div>
+<h2>Our Exclusive Collection</h2>
+<div class="line"></div>
+</div>
+
+<div class="tools">
+<input id="search" placeholder="Search products..."
+oninput="render()">
+<select id="category" onchange="render()">
+<option value="All">All Collections</option>
+<option>Women</option>
+<option>Men</option>
+<option>Shawls</option>
+<option>Pants</option>
+<option>Home</option>
+</select>
+</div>
+
+<div class="products" id="products"></div>
+</section>
+
+<div class="panel" id="panel" hidden>
+<div class="panel-head">
+<h2 id="panelTitle">Cart</h2>
+<button class="btn outline" onclick="closePanel()">✕</button>
+</div>
+<div id="panelBody"></div>
+</div>
+
+<footer>
+<h2>LAVISH LOOM OFFICIAL</h2>
+<p>Quality Wraps Everyday</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Luxury Embroidered Suit",cat:"Women",
+price:4500,img:"images/suit1.jpg",tag:"NEW ARRIVAL"},
+{id:2,name:"Premium 3 Piece Suit",cat:"Women",
+price:4499,img:"images/suit2.jpg",tag:"BEST SELLER"},
+{id:3,name:"Designer 2 Piece Suit",cat:"Women",
+price:3500,img:"images/suit3.jpg",tag:"NEW ARRIVAL"},
+{id:4,name:"Luxury Shawl",cat:"Shawls",
+price:2500,img:"images/shawl.jpg",tag:"WINTER EDIT"},
+{id:5,name:"Premium Bedding",cat:"Home",
+price:3999,img:"images/bedding.jpg",tag:"HOME COLLECTION"},
+{id:6,name:"Designer Pants",cat:"Pants",
+price:1500,img:"images/pants.jpg",tag:"NEW ARRIVAL"},
+{id:7,name:"Men's Premium Shawl",cat:"Men",
+price:2999,img:"images/menshawl.jpg",tag:"MEN'S EDIT"}
+];
+
+let cart=JSON.parse(localStorage.getItem("llcart")||"[]");
+let wish=JSON.parse(localStorage.getItem("llwish")||"[]");
+let panelMode="cart";
+
+function save(){
+localStorage.setItem("llcart",JSON.stringify(cart));
+localStorage.setItem("llwish",JSON.stringify(wish));
+document.getElementById("count").textContent=cart.length;
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let c=document.getElementById("category").value;
+let list=products.filter(p=>
+(c==="All"||p.cat===c)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=
+list.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}"
+onerror="this.style.objectFit='contain';this.alt='Add product photo'">
+<button class="heart" onclick="toggleWish(${p.id})">
+${wish.includes(p.id)?"♥":"♡"}</button>
+<div class="info">
+<div class="tag">${p.tag}</div>
+<h3>${p.name}</h3>
+<div class="price">Rs. ${p.price.toLocaleString()}</div>
+<button class="btn" onclick="addCart(${p.id})">
+Add to Cart</button>
+</div>
+</div>`).join("")||"<p>No products found.</p>";
+save();
+}
+
+function filterCat(c){
+document.getElementById("category").value=c;
+document.getElementById("search").value="";
+render();
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function addCart(id){
+cart.push(id);save();showPanel("cart");
+}
+
+function toggleWish(id){
+wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];
+save();render();
+}
+
+function showPanel(mode){
+panelMode=mode;
+document.getElementById("panel").hidden=false;
+document.getElementById("panelTitle").textContent=
+mode==="cart"?"Shopping Cart":"Wishlist";
+let ids=mode==="cart"?cart:wish;
+let total=0;
+let html=ids.map((id,i)=>{
+let p=products.find(x=>x.id===id);
+if(!p)return "";
+total+=p.price;
+return `<div class="item"><b>${p.name}</b>
+<p>Rs. ${p.price}</p>
+<button class="btn outline" onclick="removeItem(${i})">
+Remove</button></div>`;
+}).join("");
+if(!ids.length)html="<p>Nothing added yet.</p>";
+if(mode==="cart"&&ids.length){
+html+=`<h3>Total: Rs. ${total}</h3>
+<button class="btn" onclick="order()">Order on WhatsApp</button>`;
+}
+document.getElementById("panelBody").innerHTML=html;
+}
+
+function removeItem(i){
+if(panelMode==="cart")cart.splice(i,1);
+else wish.splice(i,1);
+save();render();showPanel(panelMode);
+}
+
+function closePanel(){
+document.getElementById("panel").hidden=true;
+}
+
+function order(){
+const number=""; // Add your WhatsApp number here
+if(!number){alert("Please add your WhatsApp number in the code first.");return;}
+let msg="Assalamualaikum! I want to order:\n";
+cart.forEach(id=>{
+let p=products.find(x=>x.id===id);
+msg+=p.name+" - Rs. "+p.price+"\n";
+});
+window.open("https://wa.me/"+number+"?text="+
+encodeURIComponent(msg),"_blank");
+}
+
+const slides=[
+["Elegance in Every Thread","Discover our exclusive fashion collection.","images/suit1.jpg"],
+["The Winter Edit","Luxury shawls and timeless winter wear.","images/shawl.jpg"],
+["Designer Collections","Explore beautiful premium outfits.","images/suit2.jpg"]
+];
+let current=0;
+function slide(i){
+current=i;
+document.getElementById("heroTitle").textContent=slides[i][0];
+document.getElementById("heroText").textContent=slides[i][1];
+document.getElementById("heroPhoto").style.backgroundImage=
+`url('${slides[i][2]}')`;
+document.getElementById("dots").innerHTML=
+slides.map((s,j)=>`<button aria-label="Slide ${j+1}"
+class="${j===i?"active":""}" onclick="slide(${j})"></button>`).join("");
+}
+slide(0);
+setInterval(()=>slide((current+1)%slides.length),5000);
+render();
+</script>
+
+</body>
+</html>
